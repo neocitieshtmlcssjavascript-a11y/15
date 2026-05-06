@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA-HUB | Самый Крутой Сайт</title>
+    <style>
+        /* Общие стили */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            overflow: hidden;
+            cursor: none; /* Прячем дефолтный курсор */
+        }
+
+        /* Кастомный курсор-кружочек */
+        #cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00f2ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            box-shadow: 0 0 15px #00f2ff;
+        }
+
+        /* Контейнер сайта */
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px #00f2ff;
+            margin: 10px 0;
+        }
+
+        .age-badge {
+            background: #ff0055;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+
+        /* Навигация */
+        nav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            background: #0f3460;
+            color: white;
+            border-radius: 5px;
+            cursor: none;
+            transition: 0.3s;
+            border-bottom: 3px solid #00f2ff;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #e94560;
+            transform: translateY(-3px);
+        }
+
+        /* Главное окно (Экран) */
+        #main-display {
+            width: 90%;
+            max-width: 1000px;
+            height: 60vh;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #00f2ff;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+            overflow-y: auto;
+            position: relative;
+        }
+
+        /* CSS КАРТИНКА (Без PNG) */
+        .css-art {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #00f2ff, #ff0055);
+            margin: 0 auto 20px;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morph 3s linear infinite alternate;
+        }
+
+        @keyframes morph {
+            to { border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%; }
+        }
+
+        /* Контент вкладок */
+        .tab-content { display: none; }
+        .active { display: block; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #1a1a2e;
+            border: 1px solid #00f2ff;
+            color: white;
+            border-radius: 5px;
+        }
+
+        textarea { height: 150px; font-family: monospace; }
+
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+
+    <div class="wrapper">
+        <header>
+            <div class="css-art"></div>
+            <h1>ULTRA-HUB</h1>
+            <span class="age-badge">Для крутых перцев от 5 до 122 лет</span>
+            <p>Статус: Работает идеально ✅</p>
+        </header>
+
+        <nav>
+            <button onclick="showTab('home')">🏠 Приветствие</button>
+            <button onclick="showTab('login')">🔑 Войти</button>
+            <button onclick="showTab('register')">📝 Регистрация</button>
+            <button onclick="showTab('create')">🌐 Создать сайт</button>
+            <button onclick="showTab('js')">⚡ JS Скрипт</button>
+            <button onclick="showTab('lua')">🌙 Lua Скрипт</button>
+        </nav>
+
+        <div id="main-display">
+            <!-- Вкладка 1 -->
+            <div id="home" class="tab-content active">
+                <h2>Добро пожаловать в Будущее!</h2>
+                <p>Ты зашел на самый удобный и мощный хаб. Здесь каждая вкладка работает молниеносно.</p>
+                <p>Используй меню выше, чтобы начать творить магию.</p>
+            </div>
+
+            <!-- Вкладка 2 -->
+            <div id="login" class="tab-content">
+                <h2>Вход в аккаунт</h2>
+                <input type="text" placeholder="Логин или Email">
+                <input type="password" placeholder="Пароль">
+                <button onclick="alert('Вход выполнен!')">ПОЛЕТЕЛИ!</button>
+            </div>
+
+            <!-- Вкладка 3 -->
+            <div id="register" class="tab-content">
+                <h2>Создать аккаунт</h2>
+                <input type="text" placeholder="Придумай ник">
+                <input type="email" placeholder="Твоя почта">
+                <input type="password" placeholder="Придумай пароль">
+                <button onclick="alert('Аккаунт создан!')">СТАТЬ КРУТЫМ</button>
+            </div>
+
+            <!-- Вкладка 4 -->
+            <div id="create" class="tab-content">
+                <h2>Конструктор сайтов</h2>
+                <p>Назови свой будущий проект:</p>
+                <input type="text" placeholder="super-site-2024">
+                <button onclick="alert('Сайт создается...')">ЗАПУСТИТЬ ПРОЕКТ</button>
+            </div>
+
+            <!-- Вкладка 5 -->
+            <div id="js" class="tab-content">
+                <h2>JavaScript Редактор</h2>
+                <textarea placeholder="function hello() { console.log('Это самый крутой сайт!'); }"></textarea>
+                <button onclick="alert('JS Код сохранен!')">ВЫПОЛНИТЬ</button>
+            </div>
+
+            <!-- Вкладка 6 -->
+            <div id="lua" class="tab-content">
+                <h2>Lua Script Executor</h2>
+                <textarea placeholder="print('Hello from Lua!')"></textarea>
+                <button onclick="alert('Lua Скрипт запущен в облаке!')">ЗАПУСТИТЬ LUA</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Логика курсора
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Логика переключения вкладок
+        function showTab(tabId) {
+            // Прячем все вкладки
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Показываем нужную
+            document.getElementById(tabId).classList.add('active');
+            
+            // Эффект при нажатии на кнопку
+            console.log("Переключено на: " + tabId);
+        }
+
+        // Анимация кружочка при клике
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(0.5)';
+        });
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>
